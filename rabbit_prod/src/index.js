@@ -11,6 +11,7 @@ async function main() {
     const { publisher, consumer } = await connectRabbit()
 
     await startOrderConsumer(consumer)
+    
     runOutboxWorker(publisher).catch((error) => {
         console.log(error);
         process.exit(1)
@@ -20,3 +21,8 @@ async function main() {
         console.log(`HTTP: http://localhost:${port}`)
     })
 }
+
+main().catch(error => {
+    console.error(error); 
+    process.exit(1)
+})

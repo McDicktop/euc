@@ -11,12 +11,14 @@ async function connectRabbit() {
         process.exit(1);
     })
 
-    const publisher = await connection.createConfigChannel()
+    const publisher = await connection.createConfirmChannel()
     const consumer = await connection.createChannel()
 
-    await publisher.asserQueue(ordersQueue, { durable: true })
-    await consumer.asserQueue(ordersQueue, { durable: true })
-    await consumer.prefetch(1);
+    await publisher.assertQueue(ordersQueue, { durable: true })
+    await consumer.assertQueue(ordersQueue, { durable: true })
+    await consumer.prefetch(1); // количество потребляемых сообщений за 1 обращение 
+
+    console.log('RabbitMQ подключен')
 
     return {
         publisher,

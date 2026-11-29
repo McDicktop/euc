@@ -4,7 +4,7 @@ const outboxSchema = new mongoose.Schema({
     eventId: {
         type: String,
         required: true,
-        uniqie: true
+        unique: true
     },
     type: {
         type: String,
@@ -16,7 +16,7 @@ const outboxSchema = new mongoose.Schema({
     },
     publishedAt: {
         type: Date,
-        default: null
+        default: null // при публикации устанавливаем дату и время 
     }
 }, { timestamps: true })
 

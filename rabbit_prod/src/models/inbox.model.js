@@ -4,7 +4,7 @@ const inboxSchema = new mongoose.Schema({
     eventId: {
         type: String,
         required: true,
-        uniqie: true
+        unique: true
     },
     processedAt: {
         type: Date,

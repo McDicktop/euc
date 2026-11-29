@@ -1,5 +1,5 @@
 const mongoose = require("mongoose")
-const { mongoUrl } = requre("../config")
+const { mongoUrl } = require("../config")
 
 const Order = require("../models/order.model")
 const Outbox = require("../models/outbox.model")
@@ -12,6 +12,7 @@ async function connectMongo() {
     await Promise.all([
         Order.init(), Outbox.init(), Inbox.init()
     ])
+    console.log('MongoDB подключена')
 }
 
 module.exports = {
